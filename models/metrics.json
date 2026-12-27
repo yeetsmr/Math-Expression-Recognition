@@ -1,0 +1,61 @@
+{
+  "labels": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "+",
+    "-",
+    "×",
+    "÷",
+    "(",
+    ")"
+  ],
+  "seed": 42,
+  "epochs": 7,
+  "per_class": 3000,
+  "isolated_symbols": {
+    "cnn": {
+      "all": {
+        "samples": 15053,
+        "accuracy": 0.9842556301069554
+      },
+      "crohme": {
+        "samples": 4741,
+        "accuracy": 0.9776418477114532
+      },
+      "hasy": {
+        "samples": 312,
+        "accuracy": 0.9839743589743589
+      },
+      "mnist": {
+        "samples": 10000,
+        "accuracy": 0.9874
+      }
+    },
+    "svm": {
+      "all": {
+        "samples": 15053,
+        "accuracy": 0.9681126685710489
+      },
+      "crohme": {
+        "samples": 4741,
+        "accuracy": 0.9660409196372073
+      },
+      "hasy": {
+        "samples": 312,
+        "accuracy": 0.9551282051282052
+      },
+      "mnist": {
+        "samples": 10000,
+        "accuracy": 0.9695
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "paired_counts": {
+    "svm": 8,
+    "both": 214,
+    "neither": 55,
+    "cnn": 23
+  },
+  "mean_difference": 0.05,
+  "percentile_95": [
+    -0.010083333333333262,
+    0.11333333333333333
+  ],
+  "macro_f1": {
+    "cnn": 0.9820291501255095,
+    "svm": 0.9630210973121034
+  },
+  "ablation_exact": {
+    "clean_full": 48,
+    "clean_gray": 48,
+    "shadow_full": 48,
+    "shadow_gray": 1
+  }
+}

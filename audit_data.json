@@ -1,0 +1,146 @@
+{
+  "class_order": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "+",
+    "-",
+    "×",
+    "÷",
+    "(",
+    ")"
+  ],
+  "archives": {
+    "crohme_files": {
+      "train": {
+        "considered": 7926,
+        "valid": 7925,
+        "target_bearing": 6756,
+        "parse_errors": 1
+      },
+      "test": {
+        "considered": 910,
+        "valid": 909,
+        "target_bearing": 776,
+        "parse_errors": 1
+      }
+    },
+    "hasy_user_ids": {
+      "train": 139,
+      "test": 50,
+      "shared": 46
+    },
+    "crohme_writer_strings": {
+      "train": 315,
+      "test": 143,
+      "shared": 137
+    },
+    "scope": "Target-bearing records in source splits before balancing. IDs are source metadata, not verified identities."
+  },
+  "training_pool": {
+    "records": 102293,
+    "by_source": {
+      "crohme": 39533,
+      "hasy": 2760,
+      "mnist": 60000
+    },
+    "by_label": [
+      7667,
+      12346,
+      11618,
+      8450,
+      7341,
+      6374,
+      6705,
+      6997,
+      6612,
+      6664,
+      4936,
+      7152,
+      1883,
+      424,
+      3565,
+      3559
+    ]
+  },
+  "held_out": {
+    "records": 15053,
+    "by_source": {
+      "crohme": 4741,
+      "hasy": 312,
+      "mnist": 10000
+    },
+    "by_label": [
+      1163,
+      1868,
+      1688,
+      1267,
+      1179,
+      1020,
+      1066,
+      1120,
+      1062,
+      1112,
+      562,
+      906,
+      222,
+      62,
+      378,
+      378
+    ]
+  },
+  "fitted": {
+    "examples": 48000,
+    "distinct_source_records": 44307,
+    "by_source": {
+      "crohme": 19953,
+      "hasy": 4731,
+      "mnist": 23316
+    },
+    "unmodified": 22924,
+    "augmented": 25076,
+    "distinct_rasters": 47991
+  },
+  "sensitivity": {
+    "matching_test_rasters": 8,
+    "matching_labels": {
+      "(": 1,
+      "-": 5,
+      "1": 2
+    },
+    "comparison": "Exact byte equality of normalized uint8 arrays versus the actual 48k training input tensor.",
+    "cnn": {
+      "correct": 14816,
+      "correct_on_matches": 8,
+      "correct_excluding_matches": 14808,
+      "total_excluding_matches": 15045,
+      "accuracy_excluding_matches": 0.984247258225324
+    },
+    "svm": {
+      "correct": 14573,
+      "correct_on_matches": 8,
+      "correct_excluding_matches": 14565,
+      "total_excluding_matches": 15045,
+      "accuracy_excluding_matches": 0.9680957128614157
+    }
+  },
+  "benchmark": {
+    "images": 60,
+    "identical_jpegs": 60,
+    "symbol_records": 376,
+    "distinct_symbol_records": 376,
+    "by_source": {
+      "crohme": 336,
+      "hasy": 40
+    },
+    "matching_fitted_rasters": 0,
+    "note": "JPEG byte identity can depend on the codec version. The same 60 rows are reused across perturbations."
+  }
+}

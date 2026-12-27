@@ -1,0 +1,13 @@
+file,expression,condition
+kareli.jpg,12+3×4,clean
+duz.jpg,80÷4-2,clean
+sayfa.jpg,(6+7)×2,clean
+islem04.jpg,25-9+7,clean
+islem05.jpg,36÷(3+3),clean
+islem06.jpg,17+4×8,clean
+islem07.jpg,9×(12-5),clean
+islem08.jpg,43+21,clean
+islem09.jpg,50÷2+6,clean
+islem10.jpg,(8-3)×7,clean
+islem11.jpg,64÷8+3,clean
+islem12.jpg,100-26,clean
