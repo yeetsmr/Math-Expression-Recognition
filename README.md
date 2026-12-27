@@ -1,15 +1,53 @@
 # Handwritten Math Reader
 
-Tek satır el yazısı aritmetik ifadeleri fotoğraftan okuyan İngilizce arayüzlü bir Streamlit uygulaması. Proje, önceden eğitilmiş 16 sınıflı CNN ve HOG + doğrusal SVM modellerini içerir. Desteklenen işaretler 0–9, +, −, ×, ÷, ( ve ) şeklindedir.
+An image-based handwritten mathematical expression recognition system built with Python, OpenCV, CNN, and HOG + SVM.
 
-## Windows ve VS Code
+Handwritten Math Reader is a Streamlit application that recognizes handwritten arithmetic expressions from photographs, processes the input image, identifies individual mathematical symbols, and calculates the resulting expression.
 
-1. ZIP'in tamamını bir klasöre çıkar. Klasördeki **BASLAT.bat** dosyasına çift tıkla. Bilgisayarda 64 bit Python 3.12–3.14 bulunmalı. İlk açılış internet bağlantısıyla proje klasöründe .venv oluşturur ve bağımlılıkları kurar.
-2. Tarayıcıda **Grid paper** örneğini kontrol et. Beklenen okuma `12+3×4`, sonuç `24`. Pencere otomatik açılmazsa terminalde görünen yerel adresi aç. Uygulama çalışırken terminal açık kalmalı. Durdurmak için Ctrl+C kullan.
-3. **Upload photo** bölümünden bir JPG veya PNG seç. İfadeyi tek satır yaz. Perspektif düzeltmesini gözlemek için dört köşe de kadrajda olsun. Mavi tükenmez kalemle kareli kâğıtta **Blue ink** seçimi çizgileri bastırmaya yardımcı olur.
-4. Kutularla iki modelin ilk tahminlerini karşılaştır. **Recognized expression** alanında düzeltme yapıp Enter'a basabilirsin. **Image processing steps** bölümünde üç eşiği yan yana görebilir, maskeleri ve 28×28 sembolleri indirebilirsin.
+The application includes two pretrained recognition models: a 16-class Convolutional Neural Network (CNN) and a HOG + Linear SVM classifier.
 
-Kodları incelemek için VS Code'da bu klasörü aç. Python yorumlayıcısı olarak `.venv\Scripts\python.exe` seç. Başlatıcıya alternatif olarak proje dizinindeki PowerShell terminalinde şu komutları kullanabilirsin.
+## Features
+
+- **Handwritten Expression Recognition:** Recognizes handwritten digits and arithmetic operators.
+- **Image Processing:** Perspective correction, illumination normalization, thresholding, and segmentation.
+- **Two Recognition Models:** CNN and HOG + SVM predictions can be compared.
+- **Multiple Thresholding Methods:** Otsu, Adaptive Gaussian, and Sauvola.
+- **Ink Detection:** Supports automatic, blue ink, and dark ink detection.
+- **Interactive Interface:** Upload photographs, review predictions, and manually correct recognized expressions.
+- **Evaluation Tools:** Compare recognition performance under different image conditions.
+- **Offline Evaluation Reports:** Generate HTML reports and CSV evaluation results.
+
+### Supported Symbols
+
+`0–9`, `+`, `−`, `×`, `÷`, `(`, `)`
+
+## Technologies
+
+- Python
+- Streamlit
+- OpenCV
+- PyTorch
+- ONNX Runtime
+- NumPy
+- scikit-learn
+- Pillow
+- Pandas
+
+## Installation and Usage
+
+### Windows
+
+1. Extract the project ZIP file into a folder.
+2. Make sure Python 3.12–3.14 (64-bit) is installed.
+3. Double-click `BASLAT.bat`.
+4. The launcher automatically creates a `.venv` environment and installs the required dependencies.
+5. Open the local address displayed in the terminal if the browser does not launch automatically.
+
+Keep the terminal open while using the application. Press `Ctrl+C` to stop it.
+
+### Manual Installation
+
+Open the project directory in VS Code and run:
 
 ```powershell
 py -3 -m venv .venv
@@ -17,19 +55,101 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-Linux ve macOS için `python3 -m venv .venv`, ardından `source .venv/bin/activate`, `python -m pip install -r requirements.txt` ve `python main.py` çalıştır. Aşağıdaki komutlarda python etkin sanal ortamın yorumlayıcısıdır. PowerShell'de etkinleştirmeden çalıştırmak için python yerine `.\.venv\Scripts\python.exe` yaz.
+For VS Code, select `.venv\Scripts\python.exe` as the Python interpreter.
 
-### Terminalden tek fotoğraf
+### Linux and macOS
 
-```text
-python main.py examples/kareli.jpg --method otsu --ink auto --out cikti
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
 ```
 
-Her iki modelin okumasını ve sonucunu yazdırır. Düzeltilmiş sayfa, aydınlatma, maske ve kutu görüntülerini kaydeder. Yöntemler `otsu`, `gaussian`, `sauvola`. Mürekkep seçenekleri `auto`, `blue`, `dark`.
+## Using the Application
 
-## Gerçek fotoğraflarla ölçüm
+1. Open the application in your browser.
+2. Check the built-in **Grid paper** example.
+3. Upload a JPG or PNG photograph using **Upload photo**.
+4. Make sure the mathematical expression is written on a single line.
+5. Select the appropriate ink option if necessary.
+6. Compare the predictions produced by CNN and HOG + SVM.
+7. Review or manually correct the recognized expression.
+8. Inspect the intermediate image processing stages and download generated masks and 28×28 symbol images.
 
-Fotoğrafları aynı klasöre koy ve aşağıdaki biçimde bir `fotograflar/manifest.csv` dosyası hazırla. Her görüntüye karşılık gelen ifadeyi ve çekim koşulunu gir. İki modelin karşılaştırması terminalden `evaluate.py` ile çalışır. Uygulama yüklediğin fotoğrafları bu klasöre kaydetmez.
+The built-in Grid paper example contains the expression `12+3×4`, with an expected result of `24`.
+
+## Image Processing Pipeline
+
+The system processes handwritten mathematical expressions through several stages.
+
+### 1. Perspective Correction
+
+The system detects the document boundaries using Canny edges and quadrilateral detection. If four corners are identified, a homography transformation corrects the perspective.
+
+### 2. Illumination Normalization
+
+The background is estimated using morphological operations and smoothing. The image is normalized to reduce the effects of uneven lighting.
+
+### 3. Thresholding
+
+Three thresholding methods are supported:
+
+- Otsu
+- Adaptive Gaussian
+- Sauvola
+
+### 4. Symbol Segmentation
+
+Connected components are detected and processed to separate individual mathematical symbols. Small gaps are handled, and division symbols are reconstructed when necessary.
+
+### 5. Symbol Recognition
+
+Each segmented symbol is resized and centered within a 28×28 image.
+
+Two independent recognition models classify the symbols:
+
+- CNN
+- HOG + Linear SVM
+
+### 6. Arithmetic Evaluation
+
+The recognized expression is evaluated using arithmetic parsing with exact fractions.
+
+Parentheses, unary operators, multiplication, division, addition, and subtraction are supported.
+
+## Model Performance
+
+The project includes pretrained models evaluated on 15,053 individual symbols across three datasets.
+
+### Individual Symbol Classification
+
+| Dataset | Samples | CNN | HOG + SVM |
+|---|---:|---:|---:|
+| MNIST Test | 10,000 | 98.74% | 96.95% |
+| HASYv2 Fold 1 Test | 312 | 98.40% | 95.51% |
+| CROHME 2013 Local Split | 4,741 | 97.76% | 96.60% |
+| **Total** | **15,053** | **98.43%** | **96.81%** |
+
+### End-to-End Evaluation
+
+The benchmark contains 60 synthetic arithmetic expressions and five image conditions, resulting in 300 images.
+
+| Thresholding Method | CNN Symbol Accuracy | CNN Expression Accuracy | SVM Symbol Accuracy | SVM Expression Accuracy |
+|---|---:|---:|---:|---:|
+| Otsu | 95.61% | 79.00% | 94.81% | 74.00% |
+| Adaptive Gaussian | 95.51% | 78.67% | 94.03% | 73.00% |
+| Sauvola | 95.34% | 77.33% | 94.34% | 72.33% |
+
+These results are based on synthetic benchmark images and do not necessarily represent performance on real camera photographs.
+
+Detailed evaluation reports are available in `benchmark_results/report.html`.
+
+## Real-World Image Evaluation
+
+The project supports testing with real photographs through a CSV manifest.
+
+Create a `fotograflar/manifest.csv` file:
 
 ```csv
 file,expression,condition
@@ -37,95 +157,145 @@ foto01.jpg,12+3×4,clean
 foto02.jpg,(18-6)÷3,shadow
 ```
 
-Dosya yolları CSV'nin bulunduğu dizine göredir. Her satırda tek fotoğraf ve gerçek etiket bulunur. Önerilen koşullar normal çekim (clean), gölge (shadow), bulanıklık (blur), dönme (rotation), gürültü (noise). Aynı ifadelerin farklı koşullardaki çekimlerini eşleştir. Farklı yazarlardan örnekler topla ve nihai test fotoğraflarını eşik ayarı ya da eğitim için kullanma.
+Supported image conditions include:
 
-```text
+- `clean`
+- `shadow`
+- `blur`
+- `rotation`
+- `noise`
+
+Run the evaluation:
+
+```bash
 python evaluate.py fotograflar/manifest.csv --out fotograf_sonuclari
+```
+
+Additional evaluation commands:
+
+```bash
 python evaluate.py benchmark/manifest.csv --out benchmark_results --augment --synthetic
 python -m unittest discover -s tests
 ```
 
-`--augment` sadece clean satırları için ayrıca dört yapay varyant üretir. Mevcut bozuk çekimler kendi koşullarında kalır. Aynı temel resimden üretilen varyantları bağımsız çekimler olarak sayma. `--synthetic` sentetik girdileri raporda işaretler.
+The generated reports include:
 
-Her deneyin report.html sayfası tarayıcıda çevrimdışı açılır. summary.csv koşula göre ölçümleri, predictions.csv her tahmini, confusion.csv sıfırdan büyük matris hücrelerini içerir. Boş tahminler de ölçüme dahildir. Sembol doğruluğu Levenshtein hizalamasında doğru eşleşme sayısının doğru, yanlış, eksik ve fazla sembollerin toplamına oranıdır. CER, ekleme + silme + değiştirme sayısının gerçek uzunluğa oranıdır. Tam ifade doğruluğu, eşdeğer işlem karakterleri standartlaştırıldıktan sonra tüm sembolleri doğru tahmin edilen satırların oranıdır. Sonucun tesadüfen doğru hesaplanması yeterli sayılmaz.
+- `report.html`
+- `summary.csv`
+- `predictions.csv`
+- `confusion.csv`
 
-## Paketle birlikte gelen deney sonuçları
-
-**Tekil semboller.** Testte sınıflandırıcıya önceden ayrılmış 15.053 sembol verildi. Aynı 16 sınıfın toplu doğruluğu örneklerin sayısına göre ağırlıklıdır. Matrislerde satır gerçek, sütun tahmin edilen sınıftır. Dosyalar models/metrics.json, models/cnn_confusion.csv ve models/svm_confusion.csv içindedir.
-
-| Kaynak | Adet | CNN | HOG + SVM |
-|---|---:|---:|---:|
-| MNIST test | 10.000 | %98,74 | %96,95 |
-| HASYv2 fold 1 test, seçili sınıflar | 312 | %98,40 | %95,51 |
-| CROHME 2013 yerel ayırma | 4.741 | %97,76 | %96,60 |
-| Toplam | 15.053 | %98,43 | %96,81 |
-
-**Uçtan uca deney.** benchmark/ altındaki 60 sentetik işlem satırı, ayrılan HASYv2 ve CROHME sembollerinden oluşturuldu. Her satırın normal görüntüsü ile dört varyantı, toplam 300 görüntü ve 1.800 model-yöntem tahmini vardır. Aşağıdaki yüzdeler beş koşulun tamamını kapsar. Bu ölçümler gerçek kamera çekimlerindeki performansı belirlemez.
-
-| Eşikleme | CNN sembol | CNN tam ifade | SVM sembol | SVM tam ifade |
-|---|---:|---:|---:|---:|
-| Otsu | %95,61 | 237/300 (%79,00) | %94,81 | 222/300 (%74,00) |
-| Adaptif Gauss | %95,51 | 236/300 (%78,67) | %94,03 | 219/300 (%73,00) |
-| Sauvola | %95,34 | 232/300 (%77,33) | %94,34 | 217/300 (%72,33) |
-
-| Otsu ile tam ifade | Normal | Gölge | Bulanıklık | Dönme | Gürültü |
-|---|---:|---:|---:|---:|---:|
-| CNN | 48/60 | 48/60 | 47/60 | 46/60 | 48/60 |
-| HOG + SVM | 43/60 | 44/60 | 44/60 | 46/60 | 45/60 |
-
-Örneğin bazı 9'lar 3 olarak okundu. Aynı şekil beş varyantta da bulunduğu için tek bir zor yazı birden fazla hataya yol açabilir. Ayrıntılar **benchmark_results/report.html** içinde. examples/ altındaki 12 ayrı geliştirme örneğinde MNIST test rakamları ve programla çizilen işlem işaretleri kullanıldı. Bu örnekler segmentasyon ayarları sırasında görüldü ve yukarıdaki 60 satıra dahil edilmedi.
-
-## Nasıl çalışıyor?
-
-- **vision.py** Canny kenarlarından büyük, dışbükey, içi çevresinden aydınlık bir dörtgen arar. Dört köşe bulunursa homografi uygular. Kısmi sayfada görünen alanı kullanır. Arka planı morfolojik kapama ve yumuşatmayla tahmin edip görüntüyü bu tahmine böler. Mavi mürekkep için renk kanallarından, koyu mürekkep için ızgaranın parlaklığından yararlanır.
-- **İkilileştirme ve segmentasyon** global Otsu, adaptif Gauss veya Sauvola (k = 0,20, R = 128) kullanır. Satır eğimi, bağlı bileşenlerin merkezlerinden kestirilir. Küçük boşluklar kapatılır, bölme işaretinin noktaları çizgiyle birleştirilir. Yeterince geniş bileşenlerde düşey piksel toplamının derin bir minimumu varsa kesme denenir. Kutular soldan sağa sıralanır, uzun kenar 20 piksele getirilir, şekil 28×28 alanda ortalanır.
-- **recognition.py** OpenCV ile ONNX ağırlıklarını ve NumPy ile doğrusal SVM katsayılarını açar. 7×7 hücre, 14×14 blok, 7 piksel adım ve 9 yön kullanan HOG tanımlayıcısı 324 özellik üretir. Her model bağımsız tahmin verir.
-- **arithmetic.py** parantezleri, tekli işaretleri, çarpma ve bölmeyi, ardından toplama ve çıkarmayı işler. Tam kesirlerle hesaplar. Sıfıra bölme ve sözdizimi hataları arayüzde gösterilir. Çok basamaklı tam sayılar desteklenir. Ondalıklar, kesir çizgileri, üsler, örtük çarpma ve çok satırlı işlemler kapsam dışıdır.
-- **Sınırlar** yoğun gölgeler, mürekkeple benzer koyuluktaki kareler, kadraj dışında kalan işaretler, üst üste binen semboller ve belirgin bir ayırma noktası bulunmayan bitişik yazı hataya yol açabilir. Gerekirse fotoğrafı yalnızca işlem satırı kalacak şekilde kırp.
-
-## Eğitimi yeniden üretme
-
-**Colab** için Egitim.ipynb dosyasını Google Colab'a yükle. İlk hücrede proje ZIP'ini seç. Hücreler veri indirmeyi, eğitimi, ONNX aktarımını ve deneyi çalıştırır. Model ağırlıklarını ve deney çıktısını tek ZIP olarak indirir. Notebook, paketin içindeki Python betiklerini kullanır.
-
-Yerel eğitim için Python 3.12 ile test edilmiş komutlar aşağıdadır. İlk eğitim MNIST, HASYv2 ve CROHME arşivlerini data/ klasörüne indirir ve SHA-256 özetlerini doğrular. Ağ erişimi gerekiyorsa kaynak adresleri dataset.py içinde bulunur. Kurulu paketle günlük tanıma için veri arşivleri gerekmez.
+## Project Structure
 
 ```text
+MatematikOCR/
+│
+├── main.py
+├── vision.py
+├── recognition.py
+├── arithmetic.py
+├── evaluate.py
+├── train.py
+├── benchmark.py
+├── study.py
+├── profile_pipeline.py
+├── audit_data.py
+├── make_examples.py
+│
+├── models/
+│   ├── metrics.json
+│   ├── cnn_confusion.csv
+│   └── svm_confusion.csv
+│
+├── examples/
+├── benchmark/
+├── tests/
+├── data/
+│
+├── requirements.txt
+├── requirements-train.txt
+├── Egitim.ipynb
+└── BASLAT.bat
+```
+
+## Model Training
+
+The project includes a Google Colab notebook named `Egitim.ipynb` for reproducing the training process.
+
+The notebook handles:
+
+- Dataset downloading
+- Data preprocessing
+- CNN training
+- HOG + SVM training
+- ONNX model export
+- Benchmark evaluation
+
+For local training:
+
+```bash
 python -m pip install -r requirements-train.txt
 python train.py --data data --epochs 7 --per-class 3000 --seed 42
 python make_examples.py --data data
 python benchmark.py --data data
-python evaluate.py benchmark/manifest.csv --out benchmark_results --augment --synthetic
 ```
 
-Eğitimde test ayrımı artırmadan önce yapılır. MNIST'in resmî ayrımı ve HASYv2 fold 1 kullanılır. CROHME 2013 arşivinde test şekillerinin sembol etiketleri bulunmadığı için etiketli eğitim ifadelerinin dosya adı SHA-256 değeri mod 10 ile bir bölüm ayrılır. Kalan 0 ise tüm ifadenin sembolleri yerel test grubuna girer. Aynı ifadenin sembolleri ayrılmaz. Bu ayrım yazar bağımsızlığı garantisi vermez. İki bozuk InkML kaydı ayrıştırılamadığı için atlandı. Bu sonuçlar resmî CROHME yarışma skorlarıyla karşılaştırılamaz.
+The training process uses MNIST, HASYv2, and CROHME datasets.
 
-Her sınıf için 3.000 örnek seçilerek toplam 48.000 örneklik ortak eğitim dizisi hazırlanır. Az örnekli sınıflar dönme, kaydırma, ölçek, eğim ve kalınlık değişiklikleriyle tamamlanır. LinearSVC için C = 0,3 kullanılır. CNN, 12/24/40 kanallı 3×3 evrişimler, iki havuzlama, 80 birimlik tam bağlı katman, %25 dropout ve 16 çıkıştan oluşur. AdamW ile 7 tur eğitilir. PyTorch 2.8 CPU, scikit-learn 1.8 ve OpenCV 4.14 ile üretilmiş ağırlıklar pakettedir. GPU ve kitaplık sürümlerine göre yeniden eğitimde küçük farklar görülebilir.
+A balanced training dataset of 48,000 samples is created using 3,000 samples per class, with augmentation applied to underrepresented classes.
 
-## Kaynaklar ve veri koşulları
+## Additional Experiments
 
-- R. C. Gonzalez ve R. E. Woods, *Digital Image Processing*, Pearson.
-- N. Otsu, “A Threshold Selection Method from Gray-Level Histograms”, 1979. https://doi.org/10.1109/TSMC.1979.4310076
-- J. Sauvola ve M. Pietikäinen, “Adaptive Document Image Binarization”, 2000. https://doi.org/10.1016/S0031-3203(99)00055-2
-- N. Dalal ve B. Triggs, “Histograms of Oriented Gradients for Human Detection”, 2005. https://doi.org/10.1109/CVPR.2005.177
-- Y. LeCun vd., “Gradient-Based Learning Applied to Document Recognition”, 1998. https://doi.org/10.1109/5.726791
-- MNIST, Y. LeCun, C. Cortes ve C. Burges. https://keras.io/api/datasets/mnist/
-- M. Thoma, “The HASYv2 Dataset”, 2017. https://arxiv.org/abs/1701.08380 • https://doi.org/10.5281/zenodo.259444 • https://www.kaggle.com/datasets/guru001/hasyv2
-- CROHME, MathBrush, HAMEX, MfrDB, ExpressMatch ve KAIST. Kullanılan R. Tatman veri derlemesi ve CROHME kaynaklı türetilmiş örnekler için CC BY-NC-SA 4.0 koşulları geçerlidir. InkML çizgileri kırpılmış, ölçeklenmiş ve sentetik sayfalara yerleştirilmiştir. https://www.kaggle.com/datasets/rtatman/handwritten-mathematical-expressions • https://creativecommons.org/licenses/by-nc-sa/4.0/
-- OpenCV ve scikit-learn başvuru belgeleri. https://docs.opencv.org/4.x/ • https://scikit-learn.org/stable/
+The following commands reproduce additional experiments:
 
-## CENG471 raporundaki ek deneyler
-
-Proje ZIP'ini çıkarınca terminali MatematikOCR klasöründe aç. Hazır ağırlıklarla ve temel bağımlılıklarla şu komutlar çalışır. İlk iki komut, aynı adlı sonuç dosyalarını güncellediği için denemeyi bir kopyada çalıştırabilirsin.
-
-~~~text
+```bash
 python evaluate.py benchmark/manifest.csv --out benchmark_results --augment --synthetic
 python study.py
 python profile_pipeline.py --out timing.csv
-~~~
+```
 
-- study.py, sınıf ölçümlerini class_metrics.csv dosyasına, gölge deneyini ablation.csv dosyasına ve 60 temel ifade üzerinden 10.000 tekrarlı eşleştirilmiş bootstrap sonucunu study.json dosyasına yazar. Üç dosya da benchmark_results klasöründedir.
-- profile_pipeline.py, 60 normal görüntüde üç tekrar yapar. JPEG çözme ve tarayıcı süresi kapsam dışındadır. Donanım farklılıkları sonuçları etkiler.
-- Veri denetimi için eğitim bağımlılıklarını kur ve `python audit_data.py --data data --out audit_data.json` çalıştır. Bu adım, orijinal arşivleri indirir ve eğitim örneklerini aynı tohumla yeniden oluşturur. Çakışma denetimi, yazar dağılımı ve sekiz birebir görüntü eşleşmesinin etkisi audit_data.json içinde kayıtlıdır.
-- Egitim.ipynb açıldığında proje klasörünü içeren CENG471_Proje.zip dosyasını seçebilirsin. Defter alt klasörlerde train.py dosyasını arar.
+For dataset auditing:
 
-Uygulama, model eğitimi, deneyler, görseller ve belgeler OpenAI Codex desteğiyle hazırlanmıştır. Veri kaynakları, kullanım şartları, sunum ve öğrenci katkıları için raporun 9. bölümüne ve eklerine bak.
+```bash
+python audit_data.py --data data --out audit_data.json
+```
+
+These experiments generate additional classification metrics, ablation results, bootstrap analysis, pipeline timing measurements, and dataset audit reports.
+
+## Limitations
+
+The system may experience recognition errors under certain conditions:
+
+- Heavy shadows and uneven illumination
+- Handwriting that overlaps with grid lines
+- Symbols outside the camera frame
+- Overlapping or connected symbols
+- Adjacent symbols without clear segmentation boundaries
+
+The current implementation does not support decimal numbers, fractions written as fraction bars, exponents, implicit multiplication, or multiline expressions.
+
+## References and Datasets
+
+The project uses the following datasets and research resources:
+
+- MNIST — LeCun, Cortes, and Burges.
+- HASYv2 — Martin Thoma (2017).
+- CROHME — Handwritten mathematical expression datasets.
+- OpenCV Documentation.
+- scikit-learn Documentation.
+
+Research references:
+
+- Gonzalez and Woods, *Digital Image Processing*.
+- Otsu, N. (1979), *A Threshold Selection Method from Gray-Level Histograms*.
+- Sauvola and Pietikäinen (2000), *Adaptive Document Image Binarization*.
+- Dalal and Triggs (2005), *Histograms of Oriented Gradients for Human Detection*.
+- LeCun et al. (1998), *Gradient-Based Learning Applied to Document Recognition*.
+
+Dataset licensing conditions apply to the redistributed and derived CROHME-related data. See the original dataset sources and their respective licenses before redistribution.
+
+## Development
+
+This project was developed as part of an academic project, with support from OpenAI Codex.
+
+For additional information about the experiments, student contributions, and technical evaluation, refer to the CENG471 project report and its appendices.
